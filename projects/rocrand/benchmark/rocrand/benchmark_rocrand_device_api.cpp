@@ -599,11 +599,6 @@ struct generator_uint : public generator_type
 {
     typedef unsigned int data_type;
 
-    std::string name()
-    {
-        return "uniform-uint";
-    }
-
     __device__
     data_type operator()(Engine* state) const
     {
@@ -615,11 +610,6 @@ template<typename Engine>
 struct generator_ullong : public generator_type
 {
     typedef unsigned long long int data_type;
-
-    std::string name()
-    {
-        return "uniform-ullong";
-    }
 
     __device__
     data_type operator()(Engine* state) const
@@ -633,11 +623,6 @@ struct generator_uniform : public generator_type
 {
     typedef float data_type;
 
-    std::string name()
-    {
-        return "uniform-float";
-    }
-
     __device__
     data_type operator()(Engine* state) const
     {
@@ -649,11 +634,6 @@ template<typename Engine>
 struct generator_uniform_double : public generator_type
 {
     typedef double data_type;
-
-    std::string name()
-    {
-        return "uniform-double";
-    }
 
     __device__
     data_type operator()(Engine* state) const
@@ -667,11 +647,6 @@ struct generator_normal : public generator_type
 {
     typedef float data_type;
 
-    std::string name()
-    {
-        return "normal-float";
-    }
-
     __device__
     data_type operator()(Engine* state) const
     {
@@ -683,11 +658,6 @@ template<typename Engine>
 struct generator_normal_double : public generator_type
 {
     typedef double data_type;
-
-    std::string name()
-    {
-        return "normal-double";
-    }
 
     __device__
     data_type operator()(Engine* state) const
@@ -701,11 +671,6 @@ struct generator_log_normal : public generator_type
 {
     typedef float data_type;
 
-    std::string name()
-    {
-        return "log-normal-float";
-    }
-
     __device__
     data_type operator()(Engine* state) const
     {
@@ -717,11 +682,6 @@ template<typename Engine>
 struct generator_log_normal_double : public generator_type
 {
     typedef double data_type;
-
-    std::string name()
-    {
-        return "log-normal-double";
-    }
 
     __device__
     data_type operator()(Engine* state) const
@@ -737,13 +697,6 @@ struct generator_poisson : public generator_type
     generator_poisson(double l) : lambda(l) {}
 
     typedef unsigned int data_type;
-
-    std::string name()
-    {
-        std::stringstream stream;
-        stream << std::fixed << std::setprecision(1) << lambda;
-        return "poisson(lambda=" + stream.str() + ")";
-    }
 
     __device__
     data_type operator()(Engine* state)
@@ -761,13 +714,6 @@ struct generator_discrete_poisson : public generator_type
     generator_discrete_poisson(double l) : lambda(l) {}
 
     typedef unsigned int data_type;
-
-    std::string name()
-    {
-        std::stringstream stream;
-        stream << std::fixed << std::setprecision(1) << lambda;
-        return "discrete-poisson(lambda=" + stream.str() + ")";
-    }
 
     void create()
     {
@@ -793,11 +739,6 @@ template<typename Engine>
 struct generator_discrete_custom : public generator_type
 {
     typedef unsigned int data_type;
-
-    std::string name()
-    {
-        return "discrete-custom";
-    }
 
     void create()
     {
