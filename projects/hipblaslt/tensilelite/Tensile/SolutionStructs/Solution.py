@@ -2356,9 +2356,10 @@ class Solution(collections.abc.Mapping):
           if state["ProblemType"]["DestDataType"].numRegisters() < 2:
             state["StoreVectorWidth"] = state["MIOutputVectorWidth"]
           else:
-            state["StoreVectorWidth"] = 4 // state["ProblemType"]["DestDataType"].numRegisters()
-          if state["VectorWidthA"] * state["MIOutputVectorWidth"] <= 4 / state["ProblemType"]["DestDataType"].numRegisters():
-            state["StoreVectorWidth"] = state["VectorWidthA"] * state["MIOutputVectorWidth"]
+            state["StoreVectorWidth"] = 1
+            # state["StoreVectorWidth"] = 4 // state["ProblemType"]["DestDataType"].numRegisters()
+          if state["VectorWidthA"] * state["StoreVectorWidth"] <= 4 / state["ProblemType"]["DestDataType"].numRegisters():
+            state["StoreVectorWidth"] = state["VectorWidthA"] * state["StoreVectorWidth"]
           if state["LocalSplitU"] > 1:
             state["StoreVectorWidth"] = state["VectorWidthA"]
         else:
