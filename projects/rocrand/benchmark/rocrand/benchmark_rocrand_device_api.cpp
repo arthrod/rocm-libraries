@@ -911,6 +911,7 @@ int main(int argc, char* argv[])
 {
     primbench::settings settings;
     settings.size = 128 * 1024 * 1024; // In items
+    settings.min_gpu_ms_per_batch = 100;
     primbench::executor executor(argc, argv, settings);
 
     auto blocks     = executor.get<size_t>("blocks", 256, "Number of blocks");
