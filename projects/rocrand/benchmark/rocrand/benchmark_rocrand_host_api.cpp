@@ -97,10 +97,10 @@ struct rocrand_host_api_benchmark : public primbench::benchmark_interface
 
     void run(primbench::state& state) override
     {
-        const auto& stream = state.stream;
-        const auto& bytes  = state.bytes;
+        const auto& stream      = state.stream;
+        const auto& input_items = state.size;
 
-        const size_t items = (bytes / sizeof(T) / m_dimensions) * m_dimensions;
+        const size_t items = (input_items / m_dimensions) * m_dimensions;
 
         T*                data;
         rocrand_generator generator;
@@ -258,7 +258,9 @@ private:
 
 int main(int argc, char* argv[])
 {
-    primbench::executor executor(argc, argv, 512 * primbench::MiB, primbench::flags::sync);
+    primbench::settings settings;
+    settings.size = 128 * 1024 * 1024; // In items
+    primbench::executor executor(argc, argv, settings, primbench::flags::sync);
 
     auto dimensions
         = executor.get<size_t>("dimensions", 1, "Number of dimensions of quasi-random values");

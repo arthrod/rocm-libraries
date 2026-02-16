@@ -869,7 +869,7 @@ struct rocrand_device_api_benchmark : public primbench::benchmark_interface
     {
         const auto& stream = state.stream;
 
-        const size_t items = state.bytes / sizeof(T);
+        const size_t items = state.size;
 
         m_generator.create();
 
@@ -968,7 +968,9 @@ private:
 
 int main(int argc, char* argv[])
 {
-    primbench::executor executor(argc, argv, 128 * primbench::MiB);
+    primbench::settings settings;
+    settings.size = 128 * 1024 * 1024; // In items
+    primbench::executor executor(argc, argv, settings);
 
     auto blocks     = executor.get<size_t>("blocks", 256, "Number of blocks");
     auto threads    = executor.get<size_t>("threads", 256, "Threads per block");
