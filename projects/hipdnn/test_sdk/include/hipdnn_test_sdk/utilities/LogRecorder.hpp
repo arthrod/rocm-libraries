@@ -168,9 +168,29 @@ private:
     hipdnnCallback_t _logOutputCallback{nullptr};
 };
 
+inline const char* severityToString(hipdnnSeverity_t severity)
+{
+    switch(severity)
+    {
+    case HIPDNN_SEV_INFO:
+        return "info";
+    case HIPDNN_SEV_WARN:
+        return "warn";
+    case HIPDNN_SEV_ERROR:
+        return "error";
+    case HIPDNN_SEV_FATAL:
+        return "fatal";
+    case HIPDNN_SEV_OFF:
+        return "off";
+    default:
+        return "UNKNOWN";
+    }
+}
+
 /**
  * @brief Pre-made logging callback for use by SharedLogRecorder that records all
- * logs and forwards them to LogRecordingOutput with force = false.
+ * logs and forwards them to LogRecordingOutput with force = false so that the
+ * chained callback is called only if the HIPDNN_LOG_LEVEL allows.
  */
 inline void logRecordingCallback(hipdnnSeverity_t severity, const char* message)
 {
@@ -187,7 +207,8 @@ inline void logRecordingCallback(hipdnnSeverity_t severity, const char* message)
 
 /**
  * @brief Pre-made logging callback for use by SharedLogRecorder that records all
- * logs and forwards them to LogRecordingOutput with force = true.
+ * logs and forwards them to LogRecordingOutput with force = true so that the
+ * chained callback is always called.
  */
 inline void logChainedRecordingCallback(hipdnnSeverity_t severity, const char* message)
 {
@@ -198,7 +219,7 @@ inline void logChainedRecordingCallback(hipdnnSeverity_t severity, const char* m
     // Always record for test harness infrastructure (ignores level)
     LogRecording::instance(LogRecording::Id::SHARED).recordLog(severity, std::string(message));
 
-    // Forward to chained callback if test harness level allows
+    // Forward to chained callback
     LogRecordingOutput::instance().outputToChainedCallback(severity, message, true);
 }
 
@@ -211,7 +232,7 @@ inline void simpleStderrOutputCallback([[maybe_unused]] hipdnnSeverity_t severit
 #ifndef DISABLE_TEST_LOGGING
     if(message != nullptr)
     {
-        std::cerr << message << '\n';
+        std::cerr << "[" << severityToString(severity) << "] " << message << '\n';
     }
 #else
     (void)message;
@@ -352,25 +373,6 @@ protected:
         // Clear and start recording
         LogRecording::instance(_recordingId).clearLogs();
         LogRecording::instance(_recordingId).startRecording();
-    }
-
-    static const char* severityToString(hipdnnSeverity_t severity)
-    {
-        switch(severity)
-        {
-        case HIPDNN_SEV_INFO:
-            return "info";
-        case HIPDNN_SEV_WARN:
-            return "warn";
-        case HIPDNN_SEV_ERROR:
-            return "error";
-        case HIPDNN_SEV_FATAL:
-            return "fatal";
-        case HIPDNN_SEV_OFF:
-            return "off";
-        default:
-            return "UNKNOWN";
-        }
     }
 
     hipdnnSeverity_t _savedLogLevel{HIPDNN_SEV_OFF};
